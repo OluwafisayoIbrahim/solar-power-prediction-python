@@ -1,6 +1,6 @@
 # Solar power estimation: Python research and Streamlit app
 
-This study re-evaluates an earlier MATLAB neural-network project using electrical and environmental measurements. Both tracks estimate power from measurements at the target time; no advance forecasting horizon is evaluated. The models are uploaded on hugging face here: [https://huggingface.co/OluwafisayoIbrahim/solar-power-prediction]
+This study re-evaluates an earlier MATLAB neural-network project using electrical and environmental measurements. Both tracks estimate power from measurements at the target time. The models are uploaded on hugging face here: [https://huggingface.co/OluwafisayoIbrahim/solar-power-prediction]
 
 ## Dataset and evaluation
 
@@ -9,8 +9,8 @@ The active dataset contains **180 observations across 20 daily files**, with nin
 
 | Track | Inputs | Interpretation |
 |---|---|---|
-| A | Irradiance, current, voltage, temperature, humidity | Same-time electrical-input estimation |
-| B | Irradiance, temperature, humidity, observation hour | Same-time environmental/time estimation |
+| A | Solar Irradiance, current, voltage, temperature, humidity |electrical-input and environmental estimation |
+| B | Solar Irradiance, temperature, humidity, observation hour |environmental/time estimation |
 
 Seven outer grouped folds hold out complete daily files: six test partitions have 27 rows and one has 18. Three inner grouped folds select tuned models within the outer training days. Scaling is fitted on training partitions only. The neural-network seeds are 0, 1 and 2. Metrics pool all 180 held-out predictions per seed, then report mean +/- population seed standard deviation. This variation is descriptive, not a confidence interval.
 
